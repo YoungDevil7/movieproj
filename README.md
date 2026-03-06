@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Movie Insight Builder
 
-## Getting Started
+A full-stack web application that fetches movie details from IMDb IDs and provides AI-powered sentiment analysis of audience reviews.
 
-First, run the development server:
+## Features
 
+- Input IMDb movie ID (e.g., tt0133093)
+- Display movie title, poster, cast, release year, rating, and plot summary
+- AI-generated summary of audience sentiment
+- Overall sentiment classification (positive/mixed/negative)
+- Responsive design with modern UI
+- Error handling and validation
+
+## Tech Stack
+
+- **Frontend**: Next.js 14 with React and TypeScript
+- **Styling**: Tailwind CSS
+- **Backend**: Next.js API Routes
+- **APIs**: The Movie Database (TMDB) API for movie data, OpenAI API for sentiment analysis
+- **Deployment**: Vercel
+
+## Setup Instructions
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Create a `.env.local` file in the root directory with your API keys:
+   ```
+   TMDB_API_KEY=your_tmdb_api_key_here
+   OPENAI_API_KEY=your_openai_api_key_here
+   ```
+   - Get TMDB API key from [https://www.themoviedb.org/settings/api](https://www.themoviedb.org/settings/api)
+   - Get OpenAI API key from [https://platform.openai.com/api-keys](https://platform.openai.com/api-keys)
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Testing
+
+Run the test suite:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deployment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Deploy to Vercel:
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Add environment variables in Vercel dashboard
+4. Deploy
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Assumptions
 
-## Learn More
+- Users will provide valid IMDb IDs
+- TMDB API and OpenAI API are available and functioning
+- Sufficient API rate limits for demo purposes
+- Reviews are available in English for sentiment analysis
 
-To learn more about Next.js, take a look at the following resources:
+## Rationale for Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js provides excellent performance with server-side rendering and API routes
+- TypeScript ensures type safety and better development experience
+- Tailwind CSS allows for rapid UI development with consistent styling
+- TMDB API provides comprehensive movie data including reviews
+- OpenAI enables advanced natural language processing for sentiment analysis
